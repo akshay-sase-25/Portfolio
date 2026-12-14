@@ -40,6 +40,36 @@
 
 html { scroll-behavior: smooth; }
 
+::selection {
+  background: rgba(0, 240, 255, 0.24);
+  color: #ffffff;
+}
+
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 3px;
+  z-index: 1200;
+  background: linear-gradient(90deg, #7c3aed, #00f0ff);
+  box-shadow: 0 0 14px rgba(0, 240, 255, 0.75);
+  pointer-events: none;
+}
+
+.cursor-glow {
+  position: fixed;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(124, 58, 237, 0.09), transparent 68%);
+  transition: opacity .25s ease;
+}
+
 body {
   font-family: var(--ff-body);
   background: var(--bg-deep);
@@ -114,8 +144,20 @@ nav.scrolled {
 .nav-links { list-style: none; display: flex; align-items: center; gap: 32px; }
 .nav-links a {
   font-size: 13px; font-weight: 600; color: var(--muted); text-decoration: none;
-  letter-spacing: .05em; transition: all .25s ease;
+  letter-spacing: .05em; transition: all .25s ease; position: relative;
 }
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 100%;
+  bottom: -8px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--p300), var(--cyan));
+  transition: right .35s cubic-bezier(.16, 1, .3, 1);
+}
+.nav-links a.active::after { right: 0; }
+.nav-links a.active { color: var(--cyan); }
 .nav-links a:hover {
   color: var(--cyan); text-shadow: 0 0 12px rgba(0, 240, 255, 0.6);
 }
@@ -1578,6 +1620,45 @@ footer {
 .reveal { opacity: 0; transform: translateY(40px); transition: all .8s cubic-bezier(.16, 1, .3, 1); }
 .reveal.vis { opacity: 1; transform: translateY(0); }
 .d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+
+.edu-card,
+.skill-card,
+.proj-card,
+.cert-card,
+.pipe-card {
+  transition: transform .45s cubic-bezier(.16, 1, .3, 1), opacity .8s cubic-bezier(.16, 1, .3, 1),
+    border-color .35s ease, box-shadow .35s ease;
+  transform-style: preserve-3d;
+}
+
+.proj-card::after,
+.skill-card::before,
+.cert-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.08) 50%, transparent 80%);
+  transform: translateX(-100%);
+  transition: transform .75s ease;
+  pointer-events: none;
+}
+.proj-card::after,
+.cert-card::after { z-index: 3; }
+.skill-card::before { z-index: 2; }
+.proj-card:hover::after,
+.skill-card:hover::before,
+.cert-card:hover::after { transform: translateX(100%); }
+
+.menu-btn.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-btn.open span:nth-child(2) { opacity: 0; }
+.menu-btn.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.nav-links.open { animation: menuIn .35s cubic-bezier(.16, 1, .3, 1) both; }
+@keyframes menuIn {
+  from { opacity: 0; clip-path: circle(0 at calc(100% - 40px) 40px); }
+  to { opacity: 1; clip-path: circle(150% at calc(100% - 40px) 40px); }
+}
 
 /* RESPONSIVE */
 @media(max-width:1024px){

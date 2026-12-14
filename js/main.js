@@ -2,8 +2,13 @@
 window.addEventListener('scroll', () => {
   const nav = document.getElementById('navbar');
   const stb = document.getElementById('stb');
+  const progress = document.getElementById('scrollProgress');
   if (nav) nav.classList.toggle('scrolled', window.scrollY > 60);
   if (stb) stb.classList.toggle('show', window.scrollY > 300);
+  if (progress) {
+    const total = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = `${total > 0 ? (window.scrollY / total) * 100 : 0}%`;
+  }
 });
 
 // Mobile Menu
@@ -12,6 +17,8 @@ const navLinks = document.getElementById('navLinks');
 if (menuBtn && navLinks) {
   menuBtn.addEventListener('click', () => {
     navLinks.classList.toggle('open');
+    menuBtn.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', navLinks.classList.contains('open').toString());
   });
   document.querySelectorAll('.nav-links a').forEach(a => {
     a.addEventListener('click', () => navLinks.classList.remove('open'));
@@ -115,4 +122,39 @@ document.querySelectorAll('.cert-filter-btn').forEach(btn => {
       }
     });
   });
+
+  // Pointer glow and subtle card tilt
+  const cursorGlow = document.getElementById('cursorGlow');
+  if (cursorGlow && window.matchMedia('(pointer: fine)').matches) {
+    window.addEventListener('pointermove', e => {
+      cursorGlow.style.left = `${e.clientX}px`;
+      cursorGlow.style.top = `${e.clientY}px`;
+      cursorGlow.style.opacity = '1';
+    });
+    document.documentElement.addEventListener('mouseleave', () => cursorGlow.style.opacity = '0');
+  }
+
+  document.querySelectorAll('.proj-card, .cert-card, .edu-card').forEach(card => {
+    card.addEventListener('pointermove', e => {
+      if (!window.matchMedia('(pointer: fine)').matches) return;
+      const rect = card.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = `perspective(900px) rotateX(${y * -4}deg) rotateY(${x * 4}deg) translateY(-6px)`;
+    });
+    card.addEventListener('pointerleave', () => {
+      card.style.transform = '';
+    });
+  });
+
+  // Highlight the current section in navigation
+  const navObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      document.querySelectorAll('.nav-links a[href^="#"]').forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`);
+      });
+    });
+  }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
+  document.querySelectorAll('main section[id], section[id]').forEach(section => navObserver.observe(section));
 });

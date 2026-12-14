@@ -1,6 +1,6 @@
 # 🚀 Akshay Sase — Developer Portfolio
 
-[![Portfolio Preview](https://img.shields.io/badge/Status-Live%20Application-00f0ff?style=for-the-badge&logo=googlechrome&logoColor=white)](http://localhost:3000)
+[![Portfolio Preview](https://img.shields.io/badge/Status-Live%20Application-00f0ff?style=for-the-badge&logo=googlechrome&logoColor=white)](https://akshay-sase-25.github.io/Portfolio/)
 [![GitHub Branch: staging](https://img.shields.io/badge/Branch-staging-7c3aed?style=for-the-badge&logo=git&logoColor=white)](https://github.com/akshay-sase-25/Portfolio/tree/staging)
 [![License: MIT](https://img.shields.io/badge/License-MIT-a855f7?style=for-the-badge)](LICENSE)
 
